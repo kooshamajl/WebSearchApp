@@ -26,6 +26,8 @@
 .crypto-widget .chart-container { display: block; }
 .crypto-widget .trend-up { color: var(--neon-success); }
 .crypto-widget .trend-down { color: var(--neon-danger); }
+[data-theme="light"] .crypto-widget .trend-up { color: #155e39; }
+[data-theme="light"] .crypto-widget .trend-down { color: #9c302a; }
 .crypto-status p { margin: 4px 0 0; }
 
 .app-widget-container .glass-widget[data-widget="DailyTask"] { width: 155px; overflow: hidden; }

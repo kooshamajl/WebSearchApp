@@ -55,6 +55,10 @@
   transition-delay: .15s, .15s, 0s;
 }
 
+[data-theme="light"] .app-widget-dropdown .widget-options button[aria-pressed="true"] {
+  color: var(--color-text-muted);
+}
+
 /* Use an upward menu when the expanded strip could push the footer onto a new row. */
 @media (max-width: 1140px) {
   .app-widget-dropdown {

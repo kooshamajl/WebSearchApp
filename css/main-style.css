@@ -246,6 +246,7 @@ main {
 
 .advanced-container #search-button {
   margin-left: 35px;
+  margin-top: 0;
 }
 
 #advanced-search-error {
@@ -371,8 +372,8 @@ h3 {
 }
 
 #search-button:focus-visible {
-  outline: 2px solid #fff;
-  outline-offset: 2px;
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-ring-offset);
 }
 
 #search-button:active {

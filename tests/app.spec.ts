@@ -1,5 +1,20 @@
 import { expect, seedStorage, test } from "./browser";
 
+test.describe("touch navigation", () => {
+    test.use({ hasTouch: true, viewport: { width: 320, height: 600 } });
+
+    test("opens Search Options from the edge of its visible surface", async ({ page }) => {
+        await page.goto("/");
+        const surface = await page.locator(".app-search-dropdown").boundingBox();
+        if (!surface) throw new Error("Expected Search Options to be visible");
+
+        await page.touchscreen.tap(surface.x + surface.width / 2, surface.y + 4);
+        await expect(page.getByRole("button", { name: "Search Options" })).toHaveAttribute("aria-expanded", "true");
+        await page.getByRole("link", { name: "Image Search", exact: true }).tap();
+        await expect(page).toHaveURL("/image");
+    });
+});
+
 test("opens saved links to the former search pages", async ({ page }) => {
     for (const [legacy, path, title] of [
         ["web", "/", "Web Search"],

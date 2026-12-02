@@ -44,8 +44,7 @@
   --text-soft: #5E7079;
   --accent-rgb: 78, 143, 166;
 
-  /* Crypto chart sits on a fixed dark navy background in both themes,
-     so its neon line/text should not depend on light/dark mode. */
+  /* The Crypto chart keeps its dark navy surface in both themes. */
   --neon-success: #39ff8c;
   --neon-danger: #ff5c5c;
   --chart-surface: #0e1c28;
