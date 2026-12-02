@@ -20,20 +20,9 @@
   cursor: pointer;
 }
 
-.weather-widget :is(#temp, .weather-retry) { background: transparent; }
+.weather-widget #temp { background: transparent; }
 
 .weather-widget .weather-detail-label { white-space: normal; }
-.weather-temperature {
-  display: flex;
-  align-items: baseline;
-  justify-content: center;
-  gap: var(--space-2);
-}
-
-.weather-source {
-  font-size: calc(var(--font-size-caption) * .8);
-  color: var(--widget-text);
-}
 .crypto-widget .chart-container { display: block; }
 .crypto-widget .trend-up { color: var(--neon-success); }
 .crypto-widget .trend-down { color: var(--neon-danger); }

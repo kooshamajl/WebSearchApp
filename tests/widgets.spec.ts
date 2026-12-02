@@ -44,11 +44,13 @@ test("preserves a legacy Quick Links icon and adds a validated shortcut", async 
 });
 
 test("renders weather and air quality, then persists the temperature unit", async ({ page, baseURL }) => {
+    await page.setViewportSize({ width: 320, height: 600 });
     await seedStorage(page, baseURL, { activeWidget: "weather" });
     await page.context().grantPermissions(["geolocation"]);
     await page.context().setGeolocation({ latitude: 41.12, longitude: -72.23 });
     await page.route("https://api.open-meteo.com/**", (route) => route.fulfill({ json: {
         current: { temperature_2m: 22, cloud_cover: 33, relative_humidity_2m: 74 },
+        hourly: { precipitation: [0.2] },
     } }));
     await page.route("https://air-quality-api.open-meteo.com/**", (route) => route.fulfill({ json: {
         current: { uv_index: 3, us_aqi: 58 },
@@ -56,14 +58,28 @@ test("renders weather and air quality, then persists the temperature unit", asyn
     await page.goto("/");
     const weather = page.getByRole("region", { name: "Weather" });
     const temperature = weather.getByRole("button", { name: /^Toggle temperature unit/ });
+    const forecast = weather.getByRole("link", { name: "View forecast" });
     await expect(temperature).toHaveText("22 °C");
+    await expect(weather.getByRole("link")).toHaveCount(1);
+    await expect(forecast).toHaveCSS("text-decoration-line", "none");
     await temperature.click();
     await page.reload();
     await expect(temperature).toHaveText("72 °F");
-    await weather.getByRole("button", { name: /^Cycle right weather metric/ }).click();
-    await expect(weather.getByRole("button", { name: /UV Index, 3/ })).toBeVisible();
-    await expect(weather.getByRole("link", { name: "CAMS ENSEMBLE" })).toBeVisible();
-    await expect(weather.getByRole("link", { name: "View forecast" })).toHaveAttribute("href", /latitude=41\.12/);
+    const rightMetric = weather.getByRole("button", { name: /^Cycle right weather metric/ });
+    await rightMetric.click();
+    await expect(rightMetric).toHaveAccessibleName(/UV Index, 3/);
+    await expect(weather.getByRole("link")).toHaveCount(1);
+    await rightMetric.click();
+    await rightMetric.click();
+    await expect(rightMetric).toHaveAccessibleName(/Precipitation in the next hour, 0.2 mm/);
+    const label = rightMetric.getByText("1h precip.", { exact: true });
+    const lines = await label.evaluate((element) => {
+        const range = document.createRange();
+        range.selectNodeContents(element);
+        return range.getClientRects().length;
+    });
+    expect(lines).toBe(1);
+    await expect(forecast).toHaveAttribute("href", /latitude=41\.12/);
 });
 
 test("renders the Bitcoin chart and persists its timeframe", async ({ page, baseURL }) => {

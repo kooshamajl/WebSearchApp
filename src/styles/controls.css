@@ -9,7 +9,8 @@
   outline: var(--focus-ring);
   outline-offset: var(--focus-ring-offset);
 }
-.crypto-status button {
+.crypto-status button,
+.weather-widget .weather-retry {
   min-height: var(--control-target);
   padding: 0 var(--space-2);
   border: 0;
@@ -19,6 +20,10 @@
   font: inherit;
   text-decoration: underline;
   cursor: pointer;
+}
+
+.weather-widget .weather-retry:hover {
+  background: var(--history-row-hover-bg);
 }
 .ui-icon {
     display: inline-block;
@@ -71,9 +76,8 @@ html[data-theme="light"] .app-layout :is(#search-button, #toggleHistory, .histor
 html[data-theme="light"] .app-layout .autocomplete-list li mark { color: var(--color-accent-hover); }
 html[data-theme="light"] .app-footer .social-icons a { color: var(--color-text-muted); }
 
-.app-layout .weather-forecast-link { color: var(--text-dark); text-decoration: underline; }
+.app-layout .weather-forecast-link { color: var(--text-dark); }
 [data-theme="dark"] .app-layout .weather-forecast-link { color: var(--widget-text); }
-.app-layout .weather-forecast-link:hover { opacity: 1; }
 .app-layout .connection-widget #pingStatus { opacity: 1; color: var(--widget-text); }
 
 [data-theme="dark"] .app-layout .task-delete {

@@ -23,6 +23,7 @@
 }
 
 #weather #temp {
+  font-size: 1.375rem;
   font-weight: 600;
   margin: 0 0 1px;
   cursor: pointer;
@@ -74,7 +75,7 @@
 }
 
 .weather-detail-label {
-  font-size: 9.5px;
+  font-size: .6875rem;
   font-weight: 400;
   color: var(--widget-text-muted);
   opacity: 0.9;
@@ -82,7 +83,7 @@
 }
 
 .weather-detail-value {
-  font-size: 11.5px;
+  font-size: .8125rem;
   font-weight: 600;
 }
 
@@ -92,25 +93,18 @@
   justify-content: center;
   gap: 4px;
   color: var(--color-accent);
-  font-size: 9px;
-  font-weight: 400;
+  font-size: .6875rem;
+  font-weight: 500;
   text-decoration: none;
   cursor: pointer;
-  transition: opacity var(--transition-fast);
 }
 
-.weather-forecast-link i {
-  font-size: 6px;
-  padding-top: 1.5px;
+.weather-forecast-link .ui-icon {
+  font-size: .75em;
   transition: transform var(--transition-fast);
 }
 
-.weather-forecast-link:hover {
-  opacity: 0.75;
-}
-
-.weather-forecast-link:hover i,
-.weather-forecast-link:focus-visible i {
+.weather-forecast-link:is(:hover, :focus-visible) .ui-icon {
   transform: translateX(2px);
 }
 

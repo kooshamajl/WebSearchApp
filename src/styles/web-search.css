@@ -42,7 +42,14 @@
 .search-bar[aria-invalid="true"] { border-color: var(--danger); }
 
 @media (min-width: 986px) {
-  .web-search-form .search-history :is(#historyList, .history-list) { left: 145px; translate: none; }
+  .web-search-form .search-history { position: relative; }
+
+  .web-search-form .search-history :is(#historyList, .history-list) {
+    left: auto;
+    right: 0;
+    width: var(--history-width);
+    translate: none;
+  }
 }
 
 @media (max-width: 1140px) {
@@ -60,8 +67,10 @@
 
   /* Give the field, actions, and results separate rows on narrow screens. */
   .web-search-form .search-wrapper {
+    --search-row-gap: 10px;
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 140px) minmax(0, 92px) minmax(0, 1fr);
+    row-gap: var(--search-row-gap);
     width: min(500px, 100%);
     margin-inline: auto;
   }
@@ -76,6 +85,10 @@
 
   .web-search-form #search-button { grid-area: 2 / 2; }
   .web-search-form .history-toggle { grid-area: 2 / 3; }
+
+  .web-search-form .engine-menu {
+    top: calc(100% + var(--search-row-gap) + var(--search-control-size) + var(--space-2));
+  }
 
   .web-search-form :is(#search-button, #toggleHistory, .history-toggle) {
     width: 100%;

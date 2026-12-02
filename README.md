@@ -18,7 +18,7 @@ The footer switches between light and dark themes, Gregorian and Persian (Shamsi
 
 Choose a widget from the footer. The app loads it on demand and restores the selection on reload.
 
-- **Weather** shows current Open-Meteo conditions, a choice of units and metrics, and a forecast link. It uses the browser's location when available and falls back to Tehran. Air-quality readings come from Open-Meteo with CAMS attribution when displayed.
+- **Weather** shows current Open-Meteo conditions, a choice of units and metrics, and a forecast link. It uses the browser's location when available and falls back to Tehran. Values are rounded and units are converted for display. Open-Meteo supplies air-quality readings from CAMS ENSEMBLE. [Open-Meteo data license](https://open-meteo.com/en/licence)
 - **Crypto** charts Bitcoin prices from CoinGecko over 24 hours or 7 days. A failed refresh keeps the last successful reading, and an initial failure can show labeled demo data.
 - **Daily Tasks** tracks up to three tasks for the current day.
 - **Ping** reports browser HTTP latency to jsDelivr. It checks periodically while visible and supports a manual check.

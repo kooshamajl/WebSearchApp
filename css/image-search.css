@@ -84,7 +84,7 @@
 }
 
 #ghostRemainder.visible {
-  opacity: 0.3;
+  opacity: 0.65;
   transform: translateX(0);
   filter: blur(0);
 }
